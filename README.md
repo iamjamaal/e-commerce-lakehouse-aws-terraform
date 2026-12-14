@@ -107,12 +107,12 @@ E-commerce-Lakehouse/
 
 | Zone | Bucket Name | Purpose |
 |------|-------------|---------|
-| Raw | `lakehouse-dev-834424012278-raw` | Landing zone for incoming CSV files |
-| DWH | `lakehouse-dev-834424012278-dwh` | Delta Lake tables (partitioned by date) |
-| Archived | `lakehouse-dev-834424012278-archived` | Post-ingestion raw files, organized by `dataset/YYYY-MM-DD/` |
-| Rejected | `lakehouse-dev-834424012278-rejected` | Records failing validation, with `rejection_reason` column |
-| Scripts | `lakehouse-dev-834424012278-glue-scripts` | Glue ETL scripts + Lambda zip (managed by CI/CD) |
-| Athena Results | `lakehouse-dev-834424012278-athena-results` | Athena query output |
+| Raw | `lakehouse-dev-<account-id>-raw` | Landing zone for incoming CSV files |
+| DWH | `lakehouse-dev-<account-id>-dwh` | Delta Lake tables (partitioned by date) |
+| Archived | `lakehouse-dev-<account-id>-archived` | Post-ingestion raw files, organized by `dataset/YYYY-MM-DD/` |
+| Rejected | `lakehouse-dev-<account-id>-rejected` | Records failing validation, with `rejection_reason` column |
+| Scripts | `lakehouse-dev-<account-id>-glue-scripts` | Glue ETL scripts + Lambda zip (managed by CI/CD) |
+| Athena Results | `lakehouse-dev-<account-id>-athena-results` | Athena query output |
 
 > Bucket names include the AWS account ID to guarantee global uniqueness.
 
@@ -212,7 +212,7 @@ A file upload to any of the three raw prefixes (`products/`, `orders/`, `order_i
 All 47 AWS resources are declared in Terraform, version-controlled, and deployed via CI/CD.
 
 **Remote state:**
-- State file: `s3://lakehouse-terraform-state-834424012278/lakehouse/terraform.tfstate`
+- State file: `s3://lakehouse-terraform-state-<account-id>/lakehouse/terraform.tfstate`
 - Lock table: `DynamoDB: lakehouse-terraform-locks`
 
 **Terraform modules:**

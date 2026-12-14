@@ -14,7 +14,7 @@ __pycache__/
 *.tfstate.backup
 *.tfplan
 .terraform.lock.hcl
-terraform_outputs.json
+*terraform_outputs.json
 
 # Built artifacts
 etl.zip
